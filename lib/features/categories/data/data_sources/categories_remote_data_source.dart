@@ -29,10 +29,6 @@ class CategoriesRemoteDataSource {
           'endDate':DateFormat('yyyy-MM-dd').format(endDate),
         }
     );
-    print('-----datasource');
-    print((res.data as Map<String, dynamic>).map(
-            (key, val) => MapEntry(key, (val as num).toDouble())
-    ));
 
     return (res.data as Map<String, dynamic>).map(
         (key, val) => MapEntry(key, (val as num).toDouble())

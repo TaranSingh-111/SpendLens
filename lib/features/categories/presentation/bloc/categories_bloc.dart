@@ -1,7 +1,6 @@
 import 'dart:async';
 
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:spend_lens/features/categories/domain/repo/categories_repo.dart';
 
@@ -37,19 +36,16 @@ class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
   }
 
   Future<void> _onLoadCategoriesTotal(LoadCategoriesTotal event, Emitter<CategoriesState> emit) async {
-    print('-----event triggered');
     emit(state.copyWith(totalStatus: CategoriesStatus.loading));
 
     try{
       final totals = await _categoriesRepo.getCategoriesTotal(startDate: event.startDate, endDate: event.endDate);
-      print('---------${totals.length}');
       emit(state.copyWith(
         totalStatus: CategoriesStatus.success,
         categoryTotals: totals,
         errorMessage: null,
       ));
     }catch (e){
-      print(e);
       emit(state.copyWith(
         totalStatus: CategoriesStatus.error,
         errorMessage: 'Failed to fetch category total'
