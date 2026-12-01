@@ -1,5 +1,3 @@
-import 'dart:js_interop';
-
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:spend_lens/features/analytics/data/models/budget_analysis_model.dart';
 import 'package:spend_lens/features/analytics/data/models/category_spending_model.dart';
@@ -17,7 +15,7 @@ abstract class AnalyticsModel with _$AnalyticsModel {
     required SpendingSummaryModel summary,
     required List<SpendingTrendModel> trends,
     required List<CategorySpendingModel> categories,
-    required BudgetAnalysisModel budget,
+    required BudgetAnalysisModel? budget,
     required List<TopExpenseModel> topExpenses
 }) = _AnalyticsModel;
 
@@ -30,7 +28,7 @@ extension AnalyticsModelMapper on AnalyticsModel{
       summary: summary.toEntity(),
       trends: trends.map((trend) => trend.toEntity()).toList(),
       categories: categories.map((category) => category.toEntity()).toList(),
-      budget: budget.toEntity(),
+      budget: budget?.toEntity(),
       topExpenses: topExpenses.map((topExpense) => topExpense.toEntity()).toList()
   );
 }
@@ -40,7 +38,7 @@ extension AnalyticsEntityMapper on Analytics{
       summary: summary.toModel(),
       trends: trends.map((trend) => trend.toModel()).toList(),
       categories: categories.map((category) => category.toModel()).toList(),
-      budget: budget.toModel(),
+      budget: budget?.toModel(),
       topExpenses: topExpenses.map((topExpense) => topExpense.toModel()).toList()
   );
 }

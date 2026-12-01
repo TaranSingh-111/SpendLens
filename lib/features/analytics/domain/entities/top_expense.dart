@@ -9,6 +9,6 @@ abstract class TopExpense with _$TopExpense {
     required String category,
     required double amount,
     required String description,
-    required DateTime date
+    required DateTime expense_date
 }) = _TopExpense;
 }

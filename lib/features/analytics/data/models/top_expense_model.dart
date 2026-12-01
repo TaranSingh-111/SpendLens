@@ -12,7 +12,7 @@ abstract class TopExpenseModel with _$TopExpenseModel {
     required String category,
     required double amount,
     required String description,
-    required DateTime date,
+    required DateTime expense_date,
   }) = _TopExpenseModel;
 
   factory TopExpenseModel.fromJson(Map<String, dynamic> json) =>
@@ -25,7 +25,7 @@ extension TopExpenseModelMapper on TopExpenseModel {
         category: category,
         amount: amount,
         description: description,
-        date: date,
+        expense_date: expense_date,
       );
 }
 
@@ -35,6 +35,6 @@ extension TopExpenseEntityMapper on TopExpense {
         category: category,
         amount: amount,
         description: description,
-        date: date,
+        expense_date: expense_date,
       );
 }

@@ -12,7 +12,7 @@ _TopExpenseModel _$TopExpenseModelFromJson(Map<String, dynamic> json) =>
       category: json['category'] as String,
       amount: (json['amount'] as num).toDouble(),
       description: json['description'] as String,
-      date: DateTime.parse(json['date'] as String),
+      expense_date: DateTime.parse(json['expense_date'] as String),
     );
 
 Map<String, dynamic> _$TopExpenseModelToJson(_TopExpenseModel instance) =>
@@ -21,5 +21,5 @@ Map<String, dynamic> _$TopExpenseModelToJson(_TopExpenseModel instance) =>
       'category': instance.category,
       'amount': instance.amount,
       'description': instance.description,
-      'date': instance.date.toIso8601String(),
+      'expense_date': instance.expense_date.toIso8601String(),
     };

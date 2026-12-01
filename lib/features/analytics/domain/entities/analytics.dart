@@ -13,7 +13,7 @@ abstract class Analytics with _$Analytics{
     required SpendingSummary summary,
     required List<SpendingTrend> trends,
     required List<CategorySpending> categories,
-    required BudgetAnalysis budget,
+    required BudgetAnalysis? budget,
     required List<TopExpense> topExpenses
 }) = _Analytics;
 }

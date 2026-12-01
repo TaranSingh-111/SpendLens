@@ -17,9 +17,11 @@ _AnalyticsModel _$AnalyticsModelFromJson(Map<String, dynamic> json) =>
       categories: (json['categories'] as List<dynamic>)
           .map((e) => CategorySpendingModel.fromJson(e as Map<String, dynamic>))
           .toList(),
-      budget: BudgetAnalysisModel.fromJson(
-        json['budget'] as Map<String, dynamic>,
-      ),
+      budget: json['budget'] == null
+          ? null
+          : BudgetAnalysisModel.fromJson(
+              json['budget'] as Map<String, dynamic>,
+            ),
       topExpenses: (json['topExpenses'] as List<dynamic>)
           .map((e) => TopExpenseModel.fromJson(e as Map<String, dynamic>))
           .toList(),

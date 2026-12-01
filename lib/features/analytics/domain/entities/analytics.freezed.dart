@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Analytics {
 
- SpendingSummary get summary; List<SpendingTrend> get trends; List<CategorySpending> get categories; BudgetAnalysis get budget; List<TopExpense> get topExpenses;
+ SpendingSummary get summary; List<SpendingTrend> get trends; List<CategorySpending> get categories; BudgetAnalysis? get budget; List<TopExpense> get topExpenses;
 /// Create a copy of Analytics
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -45,11 +45,11 @@ abstract mixin class $AnalyticsCopyWith<$Res>  {
   factory $AnalyticsCopyWith(Analytics value, $Res Function(Analytics) _then) = _$AnalyticsCopyWithImpl;
 @useResult
 $Res call({
- SpendingSummary summary, List<SpendingTrend> trends, List<CategorySpending> categories, BudgetAnalysis budget, List<TopExpense> topExpenses
+ SpendingSummary summary, List<SpendingTrend> trends, List<CategorySpending> categories, BudgetAnalysis? budget, List<TopExpense> topExpenses
 });
 
 
-$SpendingSummaryCopyWith<$Res> get summary;$BudgetAnalysisCopyWith<$Res> get budget;
+$SpendingSummaryCopyWith<$Res> get summary;$BudgetAnalysisCopyWith<$Res>? get budget;
 
 }
 /// @nodoc
@@ -62,13 +62,13 @@ class _$AnalyticsCopyWithImpl<$Res>
 
 /// Create a copy of Analytics
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? summary = null,Object? trends = null,Object? categories = null,Object? budget = null,Object? topExpenses = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? summary = null,Object? trends = null,Object? categories = null,Object? budget = freezed,Object? topExpenses = null,}) {
   return _then(_self.copyWith(
 summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as SpendingSummary,trends: null == trends ? _self.trends : trends // ignore: cast_nullable_to_non_nullable
 as List<SpendingTrend>,categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
-as List<CategorySpending>,budget: null == budget ? _self.budget : budget // ignore: cast_nullable_to_non_nullable
-as BudgetAnalysis,topExpenses: null == topExpenses ? _self.topExpenses : topExpenses // ignore: cast_nullable_to_non_nullable
+as List<CategorySpending>,budget: freezed == budget ? _self.budget : budget // ignore: cast_nullable_to_non_nullable
+as BudgetAnalysis?,topExpenses: null == topExpenses ? _self.topExpenses : topExpenses // ignore: cast_nullable_to_non_nullable
 as List<TopExpense>,
   ));
 }
@@ -85,9 +85,12 @@ $SpendingSummaryCopyWith<$Res> get summary {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$BudgetAnalysisCopyWith<$Res> get budget {
-  
-  return $BudgetAnalysisCopyWith<$Res>(_self.budget, (value) {
+$BudgetAnalysisCopyWith<$Res>? get budget {
+    if (_self.budget == null) {
+    return null;
+  }
+
+  return $BudgetAnalysisCopyWith<$Res>(_self.budget!, (value) {
     return _then(_self.copyWith(budget: value));
   });
 }
@@ -172,7 +175,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( SpendingSummary summary,  List<SpendingTrend> trends,  List<CategorySpending> categories,  BudgetAnalysis budget,  List<TopExpense> topExpenses)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( SpendingSummary summary,  List<SpendingTrend> trends,  List<CategorySpending> categories,  BudgetAnalysis? budget,  List<TopExpense> topExpenses)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Analytics() when $default != null:
 return $default(_that.summary,_that.trends,_that.categories,_that.budget,_that.topExpenses);case _:
@@ -193,7 +196,7 @@ return $default(_that.summary,_that.trends,_that.categories,_that.budget,_that.t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( SpendingSummary summary,  List<SpendingTrend> trends,  List<CategorySpending> categories,  BudgetAnalysis budget,  List<TopExpense> topExpenses)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( SpendingSummary summary,  List<SpendingTrend> trends,  List<CategorySpending> categories,  BudgetAnalysis? budget,  List<TopExpense> topExpenses)  $default,) {final _that = this;
 switch (_that) {
 case _Analytics():
 return $default(_that.summary,_that.trends,_that.categories,_that.budget,_that.topExpenses);case _:
@@ -213,7 +216,7 @@ return $default(_that.summary,_that.trends,_that.categories,_that.budget,_that.t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( SpendingSummary summary,  List<SpendingTrend> trends,  List<CategorySpending> categories,  BudgetAnalysis budget,  List<TopExpense> topExpenses)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( SpendingSummary summary,  List<SpendingTrend> trends,  List<CategorySpending> categories,  BudgetAnalysis? budget,  List<TopExpense> topExpenses)?  $default,) {final _that = this;
 switch (_that) {
 case _Analytics() when $default != null:
 return $default(_that.summary,_that.trends,_that.categories,_that.budget,_that.topExpenses);case _:
@@ -246,7 +249,7 @@ class _Analytics implements Analytics {
   return EqualUnmodifiableListView(_categories);
 }
 
-@override final  BudgetAnalysis budget;
+@override final  BudgetAnalysis? budget;
  final  List<TopExpense> _topExpenses;
 @override List<TopExpense> get topExpenses {
   if (_topExpenses is EqualUnmodifiableListView) return _topExpenses;
@@ -285,11 +288,11 @@ abstract mixin class _$AnalyticsCopyWith<$Res> implements $AnalyticsCopyWith<$Re
   factory _$AnalyticsCopyWith(_Analytics value, $Res Function(_Analytics) _then) = __$AnalyticsCopyWithImpl;
 @override @useResult
 $Res call({
- SpendingSummary summary, List<SpendingTrend> trends, List<CategorySpending> categories, BudgetAnalysis budget, List<TopExpense> topExpenses
+ SpendingSummary summary, List<SpendingTrend> trends, List<CategorySpending> categories, BudgetAnalysis? budget, List<TopExpense> topExpenses
 });
 
 
-@override $SpendingSummaryCopyWith<$Res> get summary;@override $BudgetAnalysisCopyWith<$Res> get budget;
+@override $SpendingSummaryCopyWith<$Res> get summary;@override $BudgetAnalysisCopyWith<$Res>? get budget;
 
 }
 /// @nodoc
@@ -302,13 +305,13 @@ class __$AnalyticsCopyWithImpl<$Res>
 
 /// Create a copy of Analytics
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? summary = null,Object? trends = null,Object? categories = null,Object? budget = null,Object? topExpenses = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? summary = null,Object? trends = null,Object? categories = null,Object? budget = freezed,Object? topExpenses = null,}) {
   return _then(_Analytics(
 summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as SpendingSummary,trends: null == trends ? _self._trends : trends // ignore: cast_nullable_to_non_nullable
 as List<SpendingTrend>,categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
-as List<CategorySpending>,budget: null == budget ? _self.budget : budget // ignore: cast_nullable_to_non_nullable
-as BudgetAnalysis,topExpenses: null == topExpenses ? _self._topExpenses : topExpenses // ignore: cast_nullable_to_non_nullable
+as List<CategorySpending>,budget: freezed == budget ? _self.budget : budget // ignore: cast_nullable_to_non_nullable
+as BudgetAnalysis?,topExpenses: null == topExpenses ? _self._topExpenses : topExpenses // ignore: cast_nullable_to_non_nullable
 as List<TopExpense>,
   ));
 }
@@ -326,9 +329,12 @@ $SpendingSummaryCopyWith<$Res> get summary {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$BudgetAnalysisCopyWith<$Res> get budget {
-  
-  return $BudgetAnalysisCopyWith<$Res>(_self.budget, (value) {
+$BudgetAnalysisCopyWith<$Res>? get budget {
+    if (_self.budget == null) {
+    return null;
+  }
+
+  return $BudgetAnalysisCopyWith<$Res>(_self.budget!, (value) {
     return _then(_self.copyWith(budget: value));
   });
 }

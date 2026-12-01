@@ -19,9 +19,7 @@ class AnalyticsRemoteDataSource {
         'endDate':DateFormat('yyyy-MM-dd').format(endDate),
       }
     );
-
-    print(res.data);
-    return AnalyticsModel.fromJson(res.data);
+    return AnalyticsModel.fromJson(res.data as Map<String, dynamic>);
   });
 
   Future<T> _guard<T>(Future<T> Function() call) async{

@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TopExpense {
 
- int get id; String get category; double get amount; String get description; DateTime get date;
+ int get id; String get category; double get amount; String get description; DateTime get expense_date;
 /// Create a copy of TopExpense
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $TopExpenseCopyWith<TopExpense> get copyWith => _$TopExpenseCopyWithImpl<TopExpe
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TopExpense&&(identical(other.id, id) || other.id == id)&&(identical(other.category, category) || other.category == category)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.description, description) || other.description == description)&&(identical(other.date, date) || other.date == date));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TopExpense&&(identical(other.id, id) || other.id == id)&&(identical(other.category, category) || other.category == category)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.description, description) || other.description == description)&&(identical(other.expense_date, expense_date) || other.expense_date == expense_date));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,category,amount,description,date);
+int get hashCode => Object.hash(runtimeType,id,category,amount,description,expense_date);
 
 @override
 String toString() {
-  return 'TopExpense(id: $id, category: $category, amount: $amount, description: $description, date: $date)';
+  return 'TopExpense(id: $id, category: $category, amount: $amount, description: $description, expense_date: $expense_date)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $TopExpenseCopyWith<$Res>  {
   factory $TopExpenseCopyWith(TopExpense value, $Res Function(TopExpense) _then) = _$TopExpenseCopyWithImpl;
 @useResult
 $Res call({
- int id, String category, double amount, String description, DateTime date
+ int id, String category, double amount, String description, DateTime expense_date
 });
 
 
@@ -62,13 +62,13 @@ class _$TopExpenseCopyWithImpl<$Res>
 
 /// Create a copy of TopExpense
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? category = null,Object? amount = null,Object? description = null,Object? date = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? category = null,Object? amount = null,Object? description = null,Object? expense_date = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as String,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
 as double,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
+as String,expense_date: null == expense_date ? _self.expense_date : expense_date // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
 }
@@ -154,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String category,  double amount,  String description,  DateTime date)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String category,  double amount,  String description,  DateTime expense_date)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TopExpense() when $default != null:
-return $default(_that.id,_that.category,_that.amount,_that.description,_that.date);case _:
+return $default(_that.id,_that.category,_that.amount,_that.description,_that.expense_date);case _:
   return orElse();
 
 }
@@ -175,10 +175,10 @@ return $default(_that.id,_that.category,_that.amount,_that.description,_that.dat
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String category,  double amount,  String description,  DateTime date)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String category,  double amount,  String description,  DateTime expense_date)  $default,) {final _that = this;
 switch (_that) {
 case _TopExpense():
-return $default(_that.id,_that.category,_that.amount,_that.description,_that.date);case _:
+return $default(_that.id,_that.category,_that.amount,_that.description,_that.expense_date);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +195,10 @@ return $default(_that.id,_that.category,_that.amount,_that.description,_that.dat
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String category,  double amount,  String description,  DateTime date)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String category,  double amount,  String description,  DateTime expense_date)?  $default,) {final _that = this;
 switch (_that) {
 case _TopExpense() when $default != null:
-return $default(_that.id,_that.category,_that.amount,_that.description,_that.date);case _:
+return $default(_that.id,_that.category,_that.amount,_that.description,_that.expense_date);case _:
   return null;
 
 }
@@ -210,14 +210,14 @@ return $default(_that.id,_that.category,_that.amount,_that.description,_that.dat
 
 
 class _TopExpense implements TopExpense {
-  const _TopExpense({required this.id, required this.category, required this.amount, required this.description, required this.date});
+  const _TopExpense({required this.id, required this.category, required this.amount, required this.description, required this.expense_date});
   
 
 @override final  int id;
 @override final  String category;
 @override final  double amount;
 @override final  String description;
-@override final  DateTime date;
+@override final  DateTime expense_date;
 
 /// Create a copy of TopExpense
 /// with the given fields replaced by the non-null parameter values.
@@ -229,16 +229,16 @@ _$TopExpenseCopyWith<_TopExpense> get copyWith => __$TopExpenseCopyWithImpl<_Top
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TopExpense&&(identical(other.id, id) || other.id == id)&&(identical(other.category, category) || other.category == category)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.description, description) || other.description == description)&&(identical(other.date, date) || other.date == date));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TopExpense&&(identical(other.id, id) || other.id == id)&&(identical(other.category, category) || other.category == category)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.description, description) || other.description == description)&&(identical(other.expense_date, expense_date) || other.expense_date == expense_date));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,category,amount,description,date);
+int get hashCode => Object.hash(runtimeType,id,category,amount,description,expense_date);
 
 @override
 String toString() {
-  return 'TopExpense(id: $id, category: $category, amount: $amount, description: $description, date: $date)';
+  return 'TopExpense(id: $id, category: $category, amount: $amount, description: $description, expense_date: $expense_date)';
 }
 
 
@@ -249,7 +249,7 @@ abstract mixin class _$TopExpenseCopyWith<$Res> implements $TopExpenseCopyWith<$
   factory _$TopExpenseCopyWith(_TopExpense value, $Res Function(_TopExpense) _then) = __$TopExpenseCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String category, double amount, String description, DateTime date
+ int id, String category, double amount, String description, DateTime expense_date
 });
 
 
@@ -266,13 +266,13 @@ class __$TopExpenseCopyWithImpl<$Res>
 
 /// Create a copy of TopExpense
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? category = null,Object? amount = null,Object? description = null,Object? date = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? category = null,Object? amount = null,Object? description = null,Object? expense_date = null,}) {
   return _then(_TopExpense(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as String,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
 as double,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
+as String,expense_date: null == expense_date ? _self.expense_date : expense_date // ignore: cast_nullable_to_non_nullable
 as DateTime,
   ));
 }

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AnalyticsModel {
 
- SpendingSummaryModel get summary; List<SpendingTrendModel> get trends; List<CategorySpendingModel> get categories; BudgetAnalysisModel get budget; List<TopExpenseModel> get topExpenses;
+ SpendingSummaryModel get summary; List<SpendingTrendModel> get trends; List<CategorySpendingModel> get categories; BudgetAnalysisModel? get budget; List<TopExpenseModel> get topExpenses;
 /// Create a copy of AnalyticsModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,11 +48,11 @@ abstract mixin class $AnalyticsModelCopyWith<$Res>  {
   factory $AnalyticsModelCopyWith(AnalyticsModel value, $Res Function(AnalyticsModel) _then) = _$AnalyticsModelCopyWithImpl;
 @useResult
 $Res call({
- SpendingSummaryModel summary, List<SpendingTrendModel> trends, List<CategorySpendingModel> categories, BudgetAnalysisModel budget, List<TopExpenseModel> topExpenses
+ SpendingSummaryModel summary, List<SpendingTrendModel> trends, List<CategorySpendingModel> categories, BudgetAnalysisModel? budget, List<TopExpenseModel> topExpenses
 });
 
 
-$SpendingSummaryModelCopyWith<$Res> get summary;$BudgetAnalysisModelCopyWith<$Res> get budget;
+$SpendingSummaryModelCopyWith<$Res> get summary;$BudgetAnalysisModelCopyWith<$Res>? get budget;
 
 }
 /// @nodoc
@@ -65,13 +65,13 @@ class _$AnalyticsModelCopyWithImpl<$Res>
 
 /// Create a copy of AnalyticsModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? summary = null,Object? trends = null,Object? categories = null,Object? budget = null,Object? topExpenses = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? summary = null,Object? trends = null,Object? categories = null,Object? budget = freezed,Object? topExpenses = null,}) {
   return _then(_self.copyWith(
 summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as SpendingSummaryModel,trends: null == trends ? _self.trends : trends // ignore: cast_nullable_to_non_nullable
 as List<SpendingTrendModel>,categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
-as List<CategorySpendingModel>,budget: null == budget ? _self.budget : budget // ignore: cast_nullable_to_non_nullable
-as BudgetAnalysisModel,topExpenses: null == topExpenses ? _self.topExpenses : topExpenses // ignore: cast_nullable_to_non_nullable
+as List<CategorySpendingModel>,budget: freezed == budget ? _self.budget : budget // ignore: cast_nullable_to_non_nullable
+as BudgetAnalysisModel?,topExpenses: null == topExpenses ? _self.topExpenses : topExpenses // ignore: cast_nullable_to_non_nullable
 as List<TopExpenseModel>,
   ));
 }
@@ -88,9 +88,12 @@ $SpendingSummaryModelCopyWith<$Res> get summary {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$BudgetAnalysisModelCopyWith<$Res> get budget {
-  
-  return $BudgetAnalysisModelCopyWith<$Res>(_self.budget, (value) {
+$BudgetAnalysisModelCopyWith<$Res>? get budget {
+    if (_self.budget == null) {
+    return null;
+  }
+
+  return $BudgetAnalysisModelCopyWith<$Res>(_self.budget!, (value) {
     return _then(_self.copyWith(budget: value));
   });
 }
@@ -175,7 +178,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( SpendingSummaryModel summary,  List<SpendingTrendModel> trends,  List<CategorySpendingModel> categories,  BudgetAnalysisModel budget,  List<TopExpenseModel> topExpenses)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( SpendingSummaryModel summary,  List<SpendingTrendModel> trends,  List<CategorySpendingModel> categories,  BudgetAnalysisModel? budget,  List<TopExpenseModel> topExpenses)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AnalyticsModel() when $default != null:
 return $default(_that.summary,_that.trends,_that.categories,_that.budget,_that.topExpenses);case _:
@@ -196,7 +199,7 @@ return $default(_that.summary,_that.trends,_that.categories,_that.budget,_that.t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( SpendingSummaryModel summary,  List<SpendingTrendModel> trends,  List<CategorySpendingModel> categories,  BudgetAnalysisModel budget,  List<TopExpenseModel> topExpenses)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( SpendingSummaryModel summary,  List<SpendingTrendModel> trends,  List<CategorySpendingModel> categories,  BudgetAnalysisModel? budget,  List<TopExpenseModel> topExpenses)  $default,) {final _that = this;
 switch (_that) {
 case _AnalyticsModel():
 return $default(_that.summary,_that.trends,_that.categories,_that.budget,_that.topExpenses);case _:
@@ -216,7 +219,7 @@ return $default(_that.summary,_that.trends,_that.categories,_that.budget,_that.t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( SpendingSummaryModel summary,  List<SpendingTrendModel> trends,  List<CategorySpendingModel> categories,  BudgetAnalysisModel budget,  List<TopExpenseModel> topExpenses)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( SpendingSummaryModel summary,  List<SpendingTrendModel> trends,  List<CategorySpendingModel> categories,  BudgetAnalysisModel? budget,  List<TopExpenseModel> topExpenses)?  $default,) {final _that = this;
 switch (_that) {
 case _AnalyticsModel() when $default != null:
 return $default(_that.summary,_that.trends,_that.categories,_that.budget,_that.topExpenses);case _:
@@ -249,7 +252,7 @@ class _AnalyticsModel implements AnalyticsModel {
   return EqualUnmodifiableListView(_categories);
 }
 
-@override final  BudgetAnalysisModel budget;
+@override final  BudgetAnalysisModel? budget;
  final  List<TopExpenseModel> _topExpenses;
 @override List<TopExpenseModel> get topExpenses {
   if (_topExpenses is EqualUnmodifiableListView) return _topExpenses;
@@ -291,11 +294,11 @@ abstract mixin class _$AnalyticsModelCopyWith<$Res> implements $AnalyticsModelCo
   factory _$AnalyticsModelCopyWith(_AnalyticsModel value, $Res Function(_AnalyticsModel) _then) = __$AnalyticsModelCopyWithImpl;
 @override @useResult
 $Res call({
- SpendingSummaryModel summary, List<SpendingTrendModel> trends, List<CategorySpendingModel> categories, BudgetAnalysisModel budget, List<TopExpenseModel> topExpenses
+ SpendingSummaryModel summary, List<SpendingTrendModel> trends, List<CategorySpendingModel> categories, BudgetAnalysisModel? budget, List<TopExpenseModel> topExpenses
 });
 
 
-@override $SpendingSummaryModelCopyWith<$Res> get summary;@override $BudgetAnalysisModelCopyWith<$Res> get budget;
+@override $SpendingSummaryModelCopyWith<$Res> get summary;@override $BudgetAnalysisModelCopyWith<$Res>? get budget;
 
 }
 /// @nodoc
@@ -308,13 +311,13 @@ class __$AnalyticsModelCopyWithImpl<$Res>
 
 /// Create a copy of AnalyticsModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? summary = null,Object? trends = null,Object? categories = null,Object? budget = null,Object? topExpenses = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? summary = null,Object? trends = null,Object? categories = null,Object? budget = freezed,Object? topExpenses = null,}) {
   return _then(_AnalyticsModel(
 summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as SpendingSummaryModel,trends: null == trends ? _self._trends : trends // ignore: cast_nullable_to_non_nullable
 as List<SpendingTrendModel>,categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
-as List<CategorySpendingModel>,budget: null == budget ? _self.budget : budget // ignore: cast_nullable_to_non_nullable
-as BudgetAnalysisModel,topExpenses: null == topExpenses ? _self._topExpenses : topExpenses // ignore: cast_nullable_to_non_nullable
+as List<CategorySpendingModel>,budget: freezed == budget ? _self.budget : budget // ignore: cast_nullable_to_non_nullable
+as BudgetAnalysisModel?,topExpenses: null == topExpenses ? _self._topExpenses : topExpenses // ignore: cast_nullable_to_non_nullable
 as List<TopExpenseModel>,
   ));
 }
@@ -332,9 +335,12 @@ $SpendingSummaryModelCopyWith<$Res> get summary {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$BudgetAnalysisModelCopyWith<$Res> get budget {
-  
-  return $BudgetAnalysisModelCopyWith<$Res>(_self.budget, (value) {
+$BudgetAnalysisModelCopyWith<$Res>? get budget {
+    if (_self.budget == null) {
+    return null;
+  }
+
+  return $BudgetAnalysisModelCopyWith<$Res>(_self.budget!, (value) {
     return _then(_self.copyWith(budget: value));
   });
 }
