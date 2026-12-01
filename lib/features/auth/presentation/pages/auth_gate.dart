@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:spend_lens/features/analytics/domain/repo/analytics_repo.dart';
+import 'package:spend_lens/features/analytics/presentation/bloc/analytics_bloc.dart';
 import 'package:spend_lens/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:spend_lens/features/auth/presentation/bloc/auth_state.dart';
 import 'package:spend_lens/features/auth/presentation/pages/login_page.dart';
@@ -66,6 +68,11 @@ class _AuthGateState extends State<AuthGate> {
                   create: (context) => BudgetBloc(
                       budgetRepo: context.read<BudgetRepo>()
                   ),
+                ),
+                BlocProvider<AnalyticsBloc>(
+                    create: (context) => AnalyticsBloc(
+                        analyticsRepo: context.read<AnalyticsRepo>()
+                    )
                 )
               ],
               child: const HomePage(),
