@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:spend_lens/features/analytics/presentation/bloc/analytics_bloc.dart';
+import 'package:spend_lens/features/analytics/presentation/bloc/analytics_event.dart';
 import 'package:spend_lens/features/dashboard/presentation/pages/dashboard_page.dart';
 import 'package:spend_lens/features/month_selection/presentation/cubit/month_selection_state.dart';
 import 'package:spend_lens/features/month_selection/presentation/cubit/month_selection_state.dart';
@@ -37,11 +39,7 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
 
-    final month =
-        context
-            .read<MonthSelectionCubit>()
-            .state
-            .selectedMonth;
+    final month = context.read<MonthSelectionCubit>().state.selectedMonth;
 
     _loadMonthlyData(month);
   }
@@ -51,24 +49,19 @@ class _HomePageState extends State<HomePage> {
     final endDate = DateTime(month.year, month.month + 1, 1);
 
     context.read<ExpensesBloc>().add(
-      LoadExpenses(
-        startDate: startDate,
-        endDate: endDate,
-      ),
+      LoadExpenses(startDate: startDate, endDate: endDate),
     );
 
     context.read<BudgetBloc>().add(
-      LoadBudget(
-        year: month.year,
-        month: month.month,
-      ),
+      LoadBudget(year: month.year, month: month.month),
     );
 
     context.read<CategoriesBloc>().add(
-      LoadCategoriesTotal(
-        startDate: startDate,
-        endDate: endDate,
-      ),
+      LoadCategoriesTotal(startDate: startDate, endDate: endDate),
+    );
+
+    context.read<AnalyticsBloc>().add(
+      LoadAnalytics(startDate: startDate, endDate: endDate),
     );
   }
 
@@ -79,10 +72,7 @@ class _HomePageState extends State<HomePage> {
         _loadMonthlyData(state.selectedMonth);
       },
       child: Scaffold(
-        body: IndexedStack(
-          index: _selectedIndex,
-          children: _pages,
-        ),
+        body: IndexedStack(index: _selectedIndex, children: _pages),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _selectedIndex,
           onDestinationSelected: (index) {

@@ -1,6 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:spend_lens/features/analytics/data/data_sources/analytics_remote_data_source.dart';
+import 'package:spend_lens/features/analytics/data/repo/analytics_repo_impl.dart';
+import 'package:spend_lens/features/analytics/domain/repo/analytics_repo.dart';
 import 'package:spend_lens/features/auth/data/data_sources/auth_remote_data_source.dart';
 import 'package:spend_lens/features/auth/data/repo/auth_repo_impl.dart';
 import 'package:spend_lens/features/auth/data/services/token_storage.dart';
@@ -51,12 +54,17 @@ void main() {
   final budgetRemote = BudgetRemoteDataSource(dio);
   final budgetRepo = BudgetRepoImpl(budgetRemote);
 
+  //analytics
+  final analyticsRemote = AnalyticsRemoteDataSource(dio);
+  final analyticsRepo = AnalyticsRepoImpl(analyticsRemote);
+
   runApp(MultiBlocProvider(
       providers: [
         RepositoryProvider.value(value: authRepo),
         RepositoryProvider<ExpensesRepo>.value(value: expensesRepo,),
         RepositoryProvider<CategoriesRepo>.value(value: categoriesRepo,),
-        RepositoryProvider<BudgetRepo>.value(value: budgetRepo,)
+        RepositoryProvider<BudgetRepo>.value(value: budgetRepo,),
+        RepositoryProvider<AnalyticsRepo>.value(value: analyticsRepo,)
       ],
       child: BlocProvider(
           create: (_) => AuthBloc(authRepo)
