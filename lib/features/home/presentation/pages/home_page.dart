@@ -6,6 +6,7 @@ import 'package:spend_lens/features/dashboard/presentation/pages/dashboard_page.
 import 'package:spend_lens/features/month_selection/presentation/cubit/month_selection_state.dart';
 import 'package:spend_lens/features/month_selection/presentation/cubit/month_selection_state.dart';
 
+import '../../../analytics/presentation/pages/analytics_page.dart';
 import '../../../budget/presentation/bloc/budget_bloc.dart';
 import '../../../budget/presentation/bloc/budget_event.dart';
 import '../../../categories/presentation/bloc/categories_bloc.dart';
@@ -31,7 +32,7 @@ class _HomePageState extends State<HomePage> {
     DashboardPage(),
     ExpensesPage(),
     ExpenseFormPage(),
-    //AnalyticsPage(),
+    AnalyticsPage(),
     ProfilePage(),
   ];
 
@@ -96,11 +97,11 @@ class _HomePageState extends State<HomePage> {
               selectedIcon: Icon(Icons.add_circle),
               label: 'Add',
             ),
-            // NavigationDestination(
-            //   icon: Icon(Icons.analytics_outlined),
-            //   selectedIcon: Icon(Icons.analytics),
-            //   label: 'Analytics',
-            // ),
+            NavigationDestination(
+              icon: Icon(Icons.analytics_outlined),
+              selectedIcon: Icon(Icons.analytics),
+              label: 'Analytics',
+            ),
             NavigationDestination(
               icon: Icon(Icons.person_outline),
               selectedIcon: Icon(Icons.person),
